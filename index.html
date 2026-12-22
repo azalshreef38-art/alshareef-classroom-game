@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة الشريف">
+<title>منصة الشريف للمسابقات الصفية التفاعلية | لجميع المواد والمدرسين</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%2314b8a6' stroke-width='10'/%3E%3Cpath d='M64 20 L74 52 L108 52 L80 72 L90 104 L64 84 L38 104 L48 72 L20 52 L54 52 Z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273449;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #14b8a6;
+    --gold: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+    --ice: #38bdf8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #172554 0%, #0f172a 55%, #070b14 100%);
+    color: var(--text);
+    min-height: 100vh;
+    transition: font-size 0.15s ease;
+  }
+  /* Projector / Smartboard Mode */
+  body.projector-mode { font-size: 118%; }
+  body.projector-mode .container { max-width: 1420px; }
+  body.projector-mode .q-en { font-size: clamp(1.35rem, 2.8vw, 1.85rem); }
+  body.projector-mode .opt-btn { font-size: 1.22rem; padding: 15px 18px; }
+  body.projector-mode .team-score-big { font-size: 2.3rem; }
+  body.projector-mode .wheel-wrap { width: min(440px, 88vw); height: min(440px, 88vw); }
+  body.projector-mode .modal { max-width: 920px; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 12px 14px 36px; }
+  header {
+    background: linear-gradient(135deg, rgba(20,184,166,0.22), rgba(59,130,246,0.18));
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px;
+  }
+  header h1 { margin: 0; font-size: clamp(1.06rem, 2.2vw, 1.48rem); font-weight: 800; }
+  header .sub { margin: 2px 0 0; font-size: 0.81rem; color: #cbd5e1; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font-family: inherit; cursor: pointer; border: none; border-radius: 10px; font-weight: 700;
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+  button:active { transform: scale(0.96); }
+  .btn {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 11px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { background: #334155; }
+  .btn.active-on { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+  .btn-primary {
+    background: linear-gradient(135deg, #14b8a6, #0d9488); color: #042f2e;
+    padding: 11px 22px; font-size: 0.98rem; font-weight: 900;
+    box-shadow: 0 8px 20px rgba(20,184,166,0.28);
+  }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a;
+    padding: 11px 20px; font-size: 0.95rem; font-weight: 900;
+  }
+  .btn-danger { background: var(--danger); color: #fff; padding: 8px 14px; font-size: 0.86rem; }
+  .btn-purple { background: var(--purple); color: #fff; padding: 8px 14px; font-size: 0.86rem; }
+  .btn-ice { background: #0284c7; color: #fff; padding: 8px 14px; font-size: 0.86rem; }
+
+  /* Stepper */
+  .stepper { display: flex; justify-content: center; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+  .step-pill {
+    font-size: 0.77rem; padding: 5px 11px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted); font-weight: 700;
+  }
+  .step-pill.active { background: rgba(20,184,166,0.2); border-color: var(--accent); color: #5eead4; }
+  .step-pill.done { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #86efac; }
+
+  /* MVP Banner */
+  .mvp-strip {
+    display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(168,85,247,0.16));
+    border: 1px solid rgba(245,158,11,0.45);
+    border-radius: 14px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.88rem;
+  }
+  .mvp-strip.show { display: flex; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeUp 0.2s ease-out; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .nav-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px; background: rgba(30,41,59,0.72); border: 1px solid var(--border);
+    border-radius: 12px; padding: 8px 12px;
+  }
+  .nav-context { font-size: 0.88rem; font-weight: 700; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .ctx-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.79rem; font-weight: 800; background: rgba(255,255,255,0.1); }
+
+  /* Teams */
+  .teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 13px; margin-top: 8px; }
+  .team-pick-card {
+    background: var(--panel); border: 2px solid var(--border); border-radius: 18px;
+    padding: 15px; display: flex; flex-direction: column; gap: 9px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.3); transition: transform 0.16s ease, box-shadow 0.16s ease;
+    position: relative;
+  }
+  .team-pick-card:hover { transform: translateY(-3px); }
+  .team-pick-card.is-frozen { border-color: #38bdf8; box-shadow: 0 0 22px rgba(56,189,248,0.3); }
+  .team-pick-card.is-double { box-shadow: 0 0 22px rgba(245,158,11,0.35); }
+  .team-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+  .t-badge { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px; }
+  .t-badge.freeze { background: rgba(56,189,248,0.22); color: #bae6fd; border: 1px solid rgba(56,189,248,0.5); }
+  .t-badge.double { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.55); }
+  .t-badge.streak { background: rgba(239,68,68,0.22); color: #fecaca; border: 1px solid rgba(239,68,68,0.5); }
+  .team-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .team-title { font-size: 1.18rem; font-weight: 900; margin: 0; }
+  .team-score-big {
+    font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums;
+    padding: 3px 11px; border-radius: 11px; background: #0f172a; border: 1px solid var(--border);
+  }
+  .team-stats { display: flex; gap: 6px; font-size: 0.76rem; color: #cbd5e1; flex-wrap: wrap; }
+  .team-stats span { background: rgba(15,23,42,0.7); padding: 2px 8px; border-radius: 8px; }
+  .roster-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; max-height: 170px; overflow-y: auto; }
+  .roster-list li {
+    background: rgba(15,23,42,0.65); border: 1px solid rgba(255,255,255,0.06);
+    padding: 4px 9px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .cap-tag { background: rgba(245,158,11,0.2); color: #fcd34d; font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; font-weight: 800; }
+  .mvp-mini { background: rgba(20,184,166,0.2); color: #5eead4; font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; font-weight: 800; }
+  .score-mini { font-size: 0.71rem; color: var(--muted); }
+  .manual-adj { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+  .mini-btn { padding: 4px 8px; font-size: 0.73rem; border-radius: 7px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .mini-btn.plus { background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.45); color: #86efac; }
+  .mini-btn.minus { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .save-note { text-align: center; font-size: 0.79rem; color: #5eead4; margin-top: 10px; }
+
+  /* Wheel Stage */
+  .wheel-stage {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+    padding: 18px 14px 22px; display: flex; flex-direction: column; align-items: center; gap: 13px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  }
+  .wheel-wrap { position: relative; width: min(360px, 86vw); height: min(360px, 86vw); display: flex; align-items: center; justify-content: center; }
+  .wheel-pointer {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 30px solid #facc15; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); z-index: 4;
+  }
+  canvas.wheel-canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 6px #334155, 0 12px 32px rgba(0,0,0,0.55); background: #0f172a; }
+  .wheel-result {
+    background: linear-gradient(135deg, rgba(20,184,166,0.22), rgba(59,130,246,0.22));
+    border: 1.5px solid var(--accent); border-radius: 14px; padding: 11px 18px;
+    text-align: center; font-size: 1.1rem; font-weight: 800; display: none; max-width: 520px; width: 100%;
+  }
+  .wheel-result.show { display: block; animation: popIn 0.2s ease-out; }
+  .wheel-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .grid-toggle-box { width: 100%; max-width: 960px; margin-top: 6px; }
+  .card-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; margin-top: 10px; }
+  @media (max-width: 780px) { .card-grid { grid-template-columns: repeat(5, 1fr); } }
+  .c-tile {
+    aspect-ratio: 1 / 0.95; background: #0f172a; border: 1.5px solid #475569; border-radius: 10px;
+    color: #fff; font-weight: 900; font-size: 0.96rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .c-tile:hover:not(.used) { border-color: var(--accent); background: #1e3a5f; }
+  .c-tile.used { opacity: 0.25; border-style: dashed; }
+  .c-tile .peek { font-size: 0.58rem; color: #cbd5e1; display: none; }
+  body.teacher-peek .c-tile:not(.used) .peek { display: block; }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.86); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; padding: 12px; z-index: 60;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #131c31; border: 1.5px solid #334155; border-radius: 18px;
+    width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
+    padding: 16px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); animation: popIn 0.18s ease-out;
+  }
+  @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; border: 1px solid transparent; }
+  .tag-blue { background: rgba(59,130,246,0.18); color: #93c5fd; border-color: rgba(59,130,246,0.4); }
+  .tag-gold { background: rgba(245,158,11,0.18); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+  .tag-purple { background: rgba(168,85,247,0.2); color: #d8b4fe; border-color: rgba(168,85,247,0.45); }
+  .pts-chip { background: #0f172a; color: #fde68a; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(251,191,36,0.4); }
+  .mode-banner { border-radius: 12px; padding: 9px 14px; font-weight: 800; font-size: 0.92rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mode-banner.solo-no { background: rgba(239,68,68,0.18); border: 1.5px solid #ef4444; color: #fecaca; }
+  .mode-banner.solo-tr { background: rgba(59,130,246,0.18); border: 1.5px solid #3b82f6; color: #bfdbfe; }
+  .mode-banner.nocap { background: rgba(245,158,11,0.18); border: 1.5px solid #f59e0b; color: #fde68a; }
+  .mode-banner.full { background: rgba(34,197,94,0.18); border: 1.5px solid #22c55e; color: #bbf7d0; }
+  .q-box { background: #0f172a; border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px; margin-bottom: 12px; text-align: start; }
+  .q-en { font-size: clamp(1.06rem, 2.1vw, 1.32rem); font-weight: 700; line-height: 1.48; margin: 0; }
+  .q-tr { margin-top: 9px; padding-top: 8px; border-top: 1px dashed #334155; direction: rtl; text-align: right; color: #93c5fd; font-size: 0.94rem; display: none; }
+  .q-tr.show { display: block; }
+  .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .opts-grid { grid-template-columns: 1fr; } }
+  .opt-btn { background: var(--panel-2); color: #f8fafc; border: 1.5px solid #475569; padding: 11px 13px; font-size: 0.96rem; text-align: start; border-radius: 12px; display: flex; align-items: center; gap: 9px; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #2d3f59; }
+  .opt-btn .o-idx { background: #0f172a; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+  .opt-btn.correct { background: rgba(34,197,94,0.25); border-color: #22c55e; color: #dcfce7; }
+  .opt-btn.correct .o-idx { background: #16a34a; color: #fff; }
+  .opt-btn.wrong { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fecaca; }
+  .opt-btn.wrong .o-idx { background: #dc2626; color: #fff; }
+  .feedback { border-radius: 12px; padding: 11px 14px; margin-bottom: 10px; display: none; line-height: 1.55; font-size: 0.93rem; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: rgba(34,197,94,0.16); border: 1px solid #22c55e; color: #dcfce7; }
+  .feedback.bad { background: rgba(239,68,68,0.16); border: 1px solid #ef4444; color: #fecaca; }
+  .timer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--border); }
+  .timer-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 5px 10px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .timer-box.low { border-color: var(--danger); color: #fca5a5; }
+  .luck-box { text-align: center; padding: 18px 14px; border-radius: 16px; background: linear-gradient(155deg, rgba(168,85,247,0.22), rgba(15,23,42,0.95)); border: 2px solid var(--purple); }
+  .luck-icon { font-size: 3.3rem; margin-bottom: 6px; }
+  .luck-title { font-size: 1.35rem; font-weight: 900; margin: 0 0 8px; color: #f3e8ff; }
+  .luck-desc { font-size: 0.98rem; color: #e2e8f0; margin: 0 0 14px; line-height: 1.55; }
+  .luck-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+  /* Tabs & Forms inside Manage Modals */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab-btn { background: #0f172a; color: #cbd5e1; border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; }
+  .tab-btn.active { background: var(--accent); color: #042f2e; border-color: var(--accent); }
+  .field-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+  .field-box label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+  .field-box input, .field-box select, .field-box textarea {
+    width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 0.86rem; margin-bottom: 6px;
+  }
+  .q-list-item {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.83rem;
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+  /* Podium */
+  .podium-wrap { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin: 14px 0 18px; flex-wrap: wrap; }
+  .podium-col {
+    background: #0f172a; border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    text-align: center; min-width: 140px; flex: 1; max-width: 210px;
+  }
+  .podium-col.rank-1 { border-color: #facc15; background: linear-gradient(180deg, rgba(250,204,21,0.2), #0f172a); transform: scale(1.05); }
+  .podium-col.rank-2 { border-color: #cbd5e1; }
+  .podium-col.rank-3 { border-color: #d97706; }
+  .podium-medal { font-size: 2.2rem; }
+  .podium-pts { font-size: 1.5rem; font-weight: 900; color: #fde68a; }
+  .rank-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 12px; margin-bottom: 5px; font-size: 0.86rem;
+  }
+
+  /* Pack Grid */
+  .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-bottom: 10px; }
+  .pack-card {
+    background: #0f172a; border: 1.5px solid var(--border); border-radius: 12px; padding: 11px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .pack-card h4 { margin: 0; font-size: 0.96rem; }
+  .pack-card p { margin: 0; font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
+
+  /* Confetti Canvas */
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 80; display: none; }
+
+  /* Footer / Promo */
+  footer {
+    margin-top: 26px;
+    background: linear-gradient(135deg, rgba(20,184,166,0.12), rgba(59,130,246,0.12));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+  .wa-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #16a34a; color: #ffffff; text-decoration: none;
+    padding: 5px 14px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+    margin-inline-start: 6px;
+  }
+  .wa-link:hover { background: #15803d; }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="container">
+  <header>
+    <div>
+      <h1 id="appTitle">🎡 منصة الشريف للمسابقات الصفية التفاعلية</h1>
+      <p class="sub" id="appSub">صالحة لجميع المواد والمدرسين • حزم جاهزة • استيراد Excel • نجم الفصل MVP • وضع السبورة • تتويج وشهادة</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn active-on" id="btnSound">🔊 الصوت</button>
+      <button class="btn" id="btnProjector">🖥️ السبورة</button>
+      <button class="btn" id="btnPeek">👁️ تلميح</button>
+      <button class="btn" id="btnTrophy" style="background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.5);color:#fde68a;">🏆 التتويج</button>
+      <button class="btn" id="btnManageTeams">👥 الفرق</button>
+      <button class="btn" id="btnManageQ">📝 الأسئلة</button>
+      <button class="btn" id="btnReset">♻️ جولة جديدة</button>
+    </div>
+  </header>
+
+  <div class="stepper">
+    <div class="step-pill active" id="st1">1️⃣ اختيار الفريق</div>
+    <div class="step-pill" id="st2">2️⃣ عجلة الطالب</div>
+    <div class="step-pill" id="st3">3️⃣ عجلة رقم البطاقة</div>
+    <div class="step-pill" id="st4">4️⃣ التحدي والنقاط</div>
+  </div>
+
+  <!-- MVP live strip -->
+  <div class="mvp-strip" id="mvpStrip"></div>
+
+  <!-- STEP 1: TEAMS -->
+  <section class="view active" id="viewTeams">
+    <div class="teams-grid" id="teamsGrid"></div>
+    <div class="save-note" id="saveStatus">💾 جميع الفرق والأسئلة والنقاط وإحصاءات نجم الفصل محفوظة تلقائياً في جهازك (يعمل بدون إنترنت)</div>
+  </section>
+
+  <!-- STEP 2: STUDENT WHEEL -->
+  <section class="view" id="viewStudent">
+    <div class="nav-bar">
+      <button class="btn" onclick="goStep('teams')">⬅️ رجوع للفرق</button>
+      <div class="nav-context">
+        <span>الفريق المختار:</span>
+        <span class="ctx-badge" id="stuTeamBadge"></span>
+      </div>
+      <button class="btn" id="btnResetStuPool">🔄 إعادة جميع الطلاب</button>
+    </div>
+    <div class="wheel-stage">
+      <h2 style="margin:0;font-size:1.2rem;">أدر العجلة لاختيار الطالب الذي سيلعب</h2>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas class="wheel-canvas" id="studentWheelCanvas" width="440" height="440"></canvas>
+      </div>
+      <div class="wheel-result" id="studentResult"></div>
+      <div class="wheel-actions">
+        <button class="btn-primary" id="btnSpinStudent" onclick="spinStudentWheel()">🎡 أدر عجلة الطالب</button>
+        <button class="btn-gold" id="btnToQuestion" style="display:none;" onclick="goStep('question')">➡️ انتقال لعجلة الأسئلة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: QUESTION WHEEL -->
+  <section class="view" id="viewQuestion">
+    <div class="nav-bar">
+      <button class="btn" onclick="goStep('student')">⬅️ رجوع لعجلة الطالب</button>
+      <div class="nav-context">
+        <span class="ctx-badge" id="qTeamBadge"></span>
+        <span>الطالب:</span>
+        <span class="ctx-badge" id="qStudentBadge" style="background:rgba(20,184,166,0.22);color:#5eead4;"></span>
+        <span class="ctx-badge" id="qRemainBadge">المتبقي: 0</span>
+      </div>
+      <button class="btn" onclick="toggleManualGrid()">🗂️ اختيار رقم يدوياً</button>
+    </div>
+    <div class="wheel-stage">
+      <h2 style="margin:0;font-size:1.18rem;">أدر العجلة لاختيار رقم البطاقة (سؤال أو حظ وتكتيك!)</h2>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas class="wheel-canvas" id="questionWheelCanvas" width="440" height="440"></canvas>
+      </div>
+      <div class="wheel-result" id="questionResult"></div>
+      <div class="wheel-actions">
+        <button class="btn-primary" id="btnSpinQuestion" onclick="spinQuestionWheel()">🎲 أدر عجلة الأرقام</button>
+        <button class="btn-gold" id="btnOpenPicked" style="display:none;" onclick="openPickedCard()">📖 فتح البطاقة المختارة</button>
+      </div>
+      <div class="grid-toggle-box" id="manualGridBox" style="display:none;">
+        <div style="text-align:center;font-size:0.84rem;color:#cbd5e1;">اختر أي رقم متاح من الشبكة مباشرة:</div>
+        <div class="card-grid" id="manualCardGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong>إعداد وتطوير الأستاذ: العزي الشريف</strong> • منصة الشريف التعليمية والثقافية
+      • <button class="mini-btn" style="margin-inline-start:6px;" onclick="showPwaTip()">📲 تثبيت كتطبيق</button>
+    </div>
+    <div style="margin-top:6px;">
+      للمزيد من الألعاب الصفية والأنشطة التفاعلية، أو لاقتراح فكرة جديدة ومشاركتها:
+      <a class="wa-link" href="https://wa.me/967736542329" target="_blank" rel="noopener">
+        💬 واتساب <span dir="ltr">736542329</span>
+      </a>
+    </div>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// Dynamic PWA Manifest so browsers recognize it as installable offline app
+(function injectManifest() {
+  try {
+    const manifest = {
+      name: 'منصة الشريف للمسابقات الصفية',
+      short_name: 'منصة الشريف',
+      display: 'standalone',
+      dir: 'rtl',
+      lang: 'ar',
+      background_color: '#0f172a',
+      theme_color: '#0f172a'
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+
+const STORAGE_KEY = 'alshareef_universal_classroom_v4';
+const TEAM_COLORS = ['#0ea5e9', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#ef4444'];
+const WHEEL_PALETTE = ['#0ea5e9','#14b8a6','#8b5cf6','#f59e0b','#ec4899','#22c55e','#3b82f6','#ef4444','#06b6d4','#eab308'];
+
+// ================== WEB AUDIO SFX ==================
+let audioCtx = null;
+let soundEnabled = true;
+function getAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, dur, type='sine', vol=0.14, delay=0) {
+  if (!soundEnabled) return;
+  const ctx = getAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime + delay;
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(vol, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + dur + 0.01);
+}
+const SFX = {
+  tick: () => playTone(620 + Math.random()*120, 0.04, 'triangle', 0.08),
+  click: () => playTone(480, 0.06, 'sine', 0.1),
+  select: () => { playTone(523, 0.09, 'sine', 0.13); playTone(659, 0.12, 'sine', 0.13, 0.08); },
+  win: () => [523,659,784,1046].forEach((f,i) => playTone(f, 0.22, 'triangle', 0.16, i*0.09)),
+  fanfare: () => [523,659,784,1046,784,1046].forEach((f,i) => playTone(f, i===5?0.45:0.16, 'triangle', 0.17, i*0.1)),
+  wrong: () => { playTone(230, 0.22, 'sawtooth', 0.12, 0); playTone(175, 0.34, 'sawtooth', 0.12, 0.18); },
+  luck: () => [587,740,880,1175].forEach((f,i) => playTone(f, 0.18, 'sine', 0.15, i*0.07)),
+  freeze: () => { playTone(1100, 0.12, 'sine', 0.12, 0); playTone(880, 0.2, 'sine', 0.12, 0.1); playTone(660, 0.25, 'sine', 0.12, 0.2); },
+  alarm: () => { playTone(880, 0.12, 'square', 0.08, 0); playTone(880, 0.12, 'square', 0.08, 0.16); },
+};
+
+const MODES = {
+  solo_no: { key: 'solo_no', label: '👤 طالب لوحده فقط — ❌ ممنوع الترجمة/المساعدة', short: 'فردي بلا مساعدة', cls: 'solo-no', pts: 20, allowTr: false },
+  solo_tr: { key: 'solo_tr', label: '👤📖 طالب لوحده فقط — ✅ مسموح الترجمة/التلميح', short: 'فردي + تلميح', cls: 'solo-tr', pts: 15, allowTr: true },
+  nocap:   { key: 'nocap',   label: '👥🚫 الفريق كامل — بدون مشاركة الكابتن!', short: 'بدون الكابتن', cls: 'nocap', pts: 15, allowTr: true },
+  full:    { key: 'full',    label: '👥⭐ الفريق كامل (مسموح الكابتن)', short: 'الفريق كامل', cls: 'full', pts: 10, allowTr: true },
+};
+
+const DEFAULT_TEAMS = [
+  { name: 'فريق الصقور', color: '#0ea5e9', score: 0, correct: 0, wrong: 0, streak: 0, frozen: false, doubleNext: false, members: [
+    { name: 'TAMEEM AL-QAHWI', score: '60/60', captain: true },
+    { name: 'عزام عبد المجيد علي عبده', score: '42/60', captain: false },
+    { name: 'طه أحمد', score: '35/60', captain: false },
+    { name: 'طالب (نموذج 4)', score: '44/60', captain: false },
+  ]},
+  { name: 'فريق النسور', color: '#10b981', score: 0, correct: 0, wrong: 0, streak: 0, frozen: false, doubleNext: false, members: [
+    { name: 'Hamza Alssafani', score: '56/60', captain: true },
+    { name: 'لؤي (نموذج 10)', score: '48/60', captain: false },
+    { name: 'عبد الرحمن سليم هارون', score: '42/60', captain: false },
+    { name: 'بسام (Bassam)', score: '38/60', captain: false },
+    { name: 'أحمد أنور علي محمود', score: '22/60', captain: false },
+  ]},
+  { name: 'فريق الأبطال', color: '#f59e0b', score: 0, correct: 0, wrong: 0, streak: 0, frozen: false, doubleNext: false, members: [
+    { name: 'Mohammed Najeeb Hakami', score: '52/60', captain: true },
+    { name: 'Elias Ayman', score: '48/60', captain: false },
+    { name: 'راشد محمد علي يعقوب', score: '41/60', captain: false },
+    { name: 'محمد سلطان', score: '38/60', captain: false },
+    { name: 'عمار ياسر محمد عبد الله', score: '11/60', captain: false },
+  ]},
+];
+
+const DEFAULT_QUESTIONS = [
+  { id: 'T1', type: 'tf', q: '1. The three states of matter are liquid, water, and rain.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'حالات المادة الثلاث هي السائل والماء والمطر.', exp: 'خطأ (F): حالات المادة الثلاث هي solid و liquid و gas.' },
+  { id: 'T2', type: 'tf', q: '2. Cowpox was a disease found in cattle.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'جدري البقر مرض كان يُوجد في الماشية.', exp: 'صح (T): معلومة صحيحة من درس التطعيمات.' },
+  { id: 'T3', type: 'tf', q: '3. The sun takes its light from the moon.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'الشمس تأخذ ضوءها من القمر.', exp: 'خطأ (F): العكس؛ القمر يعكس ضوء الشمس.' },
+  { id: 'T4', type: 'tf', q: '4. Rulers are straight.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'المساطر مستقيمة.', exp: 'صح (T): rulers = مساطر، straight = مستقيمة.' },
+  { id: 'T5', type: 'tf', q: '5. You can find rivers, hills and farmlands in the countryside.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'يمكنك أن تجد الأنهار والتلال والأراضي الزراعية في الريف.', exp: 'صح (T): كلها من معالم الريف.' },
+  { id: 'T6', type: 'tf', q: '6. "not being at work" means "holiday".', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'عبارة "عدم التواجد في العمل" تعني "عطلة/إجازة".', exp: 'صح (T): Holiday = يوم عطلة.' },
+  { id: 'T7', type: 'tf', q: '7. To feed from the mother is to cackle.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'الرضاعة من الأم تسمى cackle.', exp: 'خطأ (F): الرضاعة هي suckle، أما cackle فهو صوت الدجاجة.' },
+  { id: 'T8', type: 'tf', q: '8. A hardworking pupil is a diligent one.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'التلميذ المجتهد هو تلميذ مثابر/نشيط.', exp: 'صح (T): hardworking و diligent مترادفتان.' },
+  { id: 'T9', type: 'tf', q: '9. "marriage ceremony" means "marriage party".', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'عبارة "مراسم الزواج" تعني "حفل زواج".', exp: 'صح (T): تعنيان حفل الزواج.' },
+  { id: 'T10', type: 'tf', q: '10. Plantations are lands planted with trees or crops.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'المزارع هي أراضٍ مزروعة بالأشجار أو المحاصيل.', exp: 'صح (T): تعريف صحيح لمفردة plantations.' },
+  { id: 'T11', type: 'tf', q: '11. Earthquakes can\'t be measured at all.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'لا يمكن قياس الزلازل إطلاقاً.', exp: 'خطأ (F): تُقاس بمقياس ريختر (Richter scale).' },
+  { id: 'T12', type: 'tf', q: '12. Environment is the world around us.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'البيئة هي العالم من حولنا.', exp: 'صح (T): تعريف صحيح للبيئة.' },
+  { id: 'T13', type: 'tf', q: '13. Underwater swimming is a school subject.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'السباحة تحت الماء مادة دراسية مدرسية.', exp: 'خطأ (F): ليست مادة دراسية.' },
+  { id: 'T14', type: 'tf', q: '14. "homes" and "houses" are antonyms.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'كلمتا homes و houses متضادتان في المعنى.', exp: 'خطأ (F): هما مترادفتان (synonyms).' },
+  { id: 'T15', type: 'tf', q: '15. "yours faithfully" and "yours sincerely" are used to end a letter.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'عبارتا "المخلص لك" تُستخدمان لإنهاء الرسالة الرسمية.', exp: 'صح (T): تُكتبان في ختام الرسائل الرسمية.' },
+  { id: 'T16', type: 'tf', q: '16. "blanching" means "changing color".', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'كلمة blanching تعني تغيير اللون.', exp: 'صح (T): عملية السلق السريع لتثبيت/تغيير اللون.' },
+  { id: 'T17', type: 'tf', q: '17. Wooden spoons are made of metal.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'الملاعق الخشبية مصنوعة من المعدن.', exp: 'خطأ (F): مصنوعة من الخشب (wood).' },
+  { id: 'T18', type: 'tf', q: '18. To soak is to put in a liquid for a long period of time.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'النقع هو الوضع في سائل لفترة طويلة.', exp: 'صح (T): تعريف صحيح للفعل soak.' },
+  { id: 'T19', type: 'tf', q: '19. The crew works on the ship.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'طاقم السفينة يعمل على متن السفينة.', exp: 'صح (T): crew هم طاقم السفينة.' },
+  { id: 'T20', type: 'tf', q: '20. "come on" and "go away" are synonyms.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'عبارتا "تعال" و"ابتعد" مترادفتان.', exp: 'خطأ (F): هما متضادتان (antonyms).' },
+  { id: 'M31', type: 'mc', q: '31. He doesn\'t have ........ free time these days.', opts: ['a', 'an', 'many', 'much'], ans: 4, tr: 'هو لا يملك ....... وقت فراغ هذه الأيام.', exp: 'كلمة time غير معدودة لذا نستخدم much.' },
+  { id: 'M32', type: 'mc', q: '32. One of the following is a compound word.', opts: ['blueberry', 'berries', 'colorful', 'desertification'], ans: 1, tr: 'واحدة مما يلي كلمة مركّبة.', exp: 'blueberry = blue + berry.' },
+  { id: 'M33', type: 'mc', q: '33. This bag is made of leather. The word "leather" is a/an ..........', opts: ['noun', 'verb', 'adjective', 'adverb'], ans: 1, tr: 'هذه الحقيبة مصنوعة من الجلد. كلمة leather هي ........', exp: 'بعد of يأتي اسم (noun).' },
+  { id: 'M34', type: 'mc', q: '34. You should dig deeply. The word "deeply" is a/an ..........', opts: ['noun', 'verb', 'adjective', 'adverb'], ans: 4, tr: 'يجب أن تحفر بعمق. كلمة deeply هي ........', exp: 'deeply تنتهي بـ ly وتصف الفعل فهي ظرف (adverb).' },
+  { id: 'M35', type: 'mc', q: '35. The suffix .......... changes the word "rectangle" into an adjective.', opts: ['ed', 'ing', 'ful', 'ular'], ans: 4, tr: 'اللاحقة ........ تحوّل rectangle إلى صفة.', exp: 'rectangular = rectangle + ular.' },
+  { id: 'M36', type: 'mc', q: '36. My nightmare was .......... than yours.', opts: ['worse', 'worst', 'worsens', 'worsened'], ans: 1, tr: 'كابوسي كان ........ من كابوسك.', exp: 'مع than نستخدم المقارنة: worse.' },
+  { id: 'M37', type: 'mc', q: '37. I was able .......... drive when I was six.', opts: ['at', 'with', 'to', 'of'], ans: 3, tr: 'كنت قادراً ........ القيادة عندما كنت في السادسة.', exp: 'التركيب: be able to + فعل مجرد.' },
+  { id: 'M38', type: 'mc', q: '38. The man ........ car broke down is waiting for help.', opts: ['whose', 'whom', 'which', 'that'], ans: 1, tr: 'الرجل ........ تعطلت سيارته ينتظر المساعدة.', exp: 'للملكية نستخدم whose.' },
+  { id: 'M39', type: 'mc', q: '39. Sarah likes reading books .......... stories.', opts: ['so', 'that\'s why', 'as well as', 'another reason'], ans: 3, tr: 'سارة تحب قراءة الكتب ........ القصص.', exp: 'للإضافة نستخدم as well as (= بالإضافة إلى).' },
+  { id: 'M40', type: 'mc', q: '40. To be a doctor, you must show ......', opts: ['patient', 'patiently', 'patience', 'impatient'], ans: 3, tr: 'لكي تكون طبيباً، يجب أن تُظهر ........', exp: 'بعد show نحتاج اسماً: patience (الصبر).' },
+  { id: 'M41', type: 'mc', q: '41. Tourist guides .......... tourists in their tours.', opts: ['guides', 'guide', 'guiding', 'guided'], ans: 2, tr: 'المرشدون السياحيون ........ السياح في جولاتهم.', exp: 'الفاعل جمع في المضارع البسيط → guide.' },
+  { id: 'M42', type: 'mc', q: '42. I think the weather .......... clear tomorrow.', opts: ['is going to be', 'going to', 'are going', 'going to be'], ans: 1, tr: 'أعتقد أن الطقس ........ صافياً غداً.', exp: 'الطقس مفرد → is going to be.' },
+  { id: 'M43', type: 'mc', q: '43. Look! They are .......... to save the drowned people.', opts: ['try', 'tries', 'trying', 'tried'], ans: 3, tr: 'انظر! إنهم ........ إنقاذ الغرقى.', exp: 'مع Look! و are نستخدم V-ing → trying.' },
+  { id: 'M44', type: 'mc', q: '44. While the music .........., the chorus sang.', opts: ['is playing', 'was playing', 'played', 'plays'], ans: 2, tr: 'بينما كانت الموسيقى ........، غنّت الجوقة.', exp: 'While + ماضٍ مستمر (was playing).' },
+  { id: 'M45', type: 'mc', q: '45. The whole boxes .......... at the moment.', opts: ['packing', 'were packed', 'packed', 'are being packed'], ans: 4, tr: 'الصناديق كاملةً ........ في هذه اللحظة.', exp: 'مبني للمجهول مضارع مستمر → are being packed.' },
+  { id: 'M46', type: 'mc', q: '46. Fatima has three more essays to be ..........', opts: ['wrote', 'written', 'writes', 'writing'], ans: 2, tr: 'لدى فاطمة ثلاث مقالات أخرى يجب أن تُـ........', exp: 'بعد to be نستخدم V3 → written.' },
+  { id: 'M47', type: 'mc', q: '47. I smell my mother\'s food ...... around the house.', opts: ['spreading', 'spreads', 'to spread', 'were spreading'], ans: 1, tr: 'أشم رائحة طعام أمي ........ في أرجاء البيت.', exp: 'بعد أفعال الحواس (smell) → spreading.' },
+  { id: 'M48', type: 'mc', q: '48. That dog .......... be dangerous. I\'m sure.', opts: ['must', 'could', 'might', 'may'], ans: 1, tr: 'ذلك الكلب ........ أن يكون خطيراً. أنا متأكد.', exp: 'مع I\'m sure نستخدم must.' },
+  { id: 'M49', type: 'mc', q: '49. Esmail ... made the mistake.', opts: ['itself', 'myself', 'yourselves', 'himself'], ans: 4, tr: 'إسماعيل ........ ارتكب الخطأ.', exp: 'ضمير التأكيد للمذكر المفرد: himself.' },
+  { id: 'M50', type: 'mc', q: '50. Ask your noisy neighbor .......... his kids at night.', opts: ['quiet', 'quietness', 'to quieten', 'quietening'], ans: 3, tr: 'اطلب من جارك المزعج ........ أطفاله ليلاً.', exp: 'ask + مفعول + to + فعل مجرد: to quieten.' },
+];
+
+// ================== READY-MADE SUBJECT PACKS ==================
+const SUBJECT_PACKS = [
+  {
+    id: 'en_p52',
+    icon: '🇬🇧',
+    name: 'إنجليزي وزاري (P.52)',
+    desc: '40 سؤالاً رسمياً (صح/خطأ + اختيار) مع الترجمة والشرح.',
+    title: '🇬🇧 مسابقة اللغة الإنجليزية — نموذج P.52',
+    questions: DEFAULT_QUESTIONS
+  },
+  {
+    id: 'science',
+    icon: '🔬',
+    name: 'العلوم (فيزياء/كيمياء/أحياء)',
+    desc: '10 أسئلة تفاعلية شاملة للمفاهيم العلمية الأساسية.',
+    title: '🔬 مسابقة العلوم التفاعلية',
+    questions: [
+      { id: 'SC1', type: 'tf', q: 'وحدة قياس القوة في النظام الدولي هي النيوتن.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'تُقاس القوة بجهاز الدينامومتر.', exp: 'صح: النيوتن (N) هو وحدة قياس القوة.' },
+      { id: 'SC2', type: 'tf', q: 'يتكون جزيء الماء من ذرتي أكسجين وذرة هيدروجين.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'الصيغة الكيميائية هي H2O.', exp: 'خطأ: يتكون من ذرتي هيدروجين وذرة أكسجين واحدة.' },
+      { id: 'SC3', type: 'tf', q: 'عملية البناء الضوئي تحدث في البلاستيدات الخضراء.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'تحوّل الطاقة الضوئية إلى كيميائية.', exp: 'صح: البلاستيدات تحتوي على الكلوروفيل.' },
+      { id: 'SC4', type: 'tf', q: 'المعادن عادةً رديئة التوصيل للحرارة والكهرباء.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'فكّر في النحاس والألمنيوم.', exp: 'خطأ: المعادن موصلة جيدة للحرارة والكهرباء.' },
+      { id: 'SC5', type: 'mc', q: 'ما هو الرمز الكيميائي لعنصر الحديد؟', opts: ['Ir', 'Fe', 'Hi', 'F'], ans: 2, tr: 'مأخوذ من الاسم اللاتيني Ferrum.', exp: 'الرمز الكيميائي للحديد هو Fe.' },
+      { id: 'SC6', type: 'mc', q: 'أي كوكب يُعرف بالكوكب الأحمر؟', opts: ['الزهرة', 'عطارد', 'المريخ', 'زحل'], ans: 3, tr: 'بسبب أكسيد الحديد على سطحه.', exp: 'المريخ يُسمى الكوكب الأحمر.' },
+      { id: 'SC7', type: 'mc', q: 'الجزء المسؤول عن التحكم في الخلية الحية هو:', opts: ['النواة', 'السيتوبلازم', 'الجدار الخلوي', 'الفجوة'], ans: 1, tr: 'يحمل المادة الوراثية DNA.', exp: 'النواة هي مركز التحكم في الخلية.' },
+      { id: 'SC8', type: 'mc', q: 'أسرع وسيلة لانتقال الصوت هي عبر:', opts: ['الفراغ', 'الهواء', 'الماء', 'الأجسام الصلبة'], ans: 4, tr: 'تعتمد على تقارب الجزيئات.', exp: 'ينتقل الصوت أسرع ما يمكن في الأجسام الصلبة.' },
+      { id: 'SC9', type: 'tf', q: 'درجة غليان الماء النقي عند مستوى سطح البحر هي 100°C.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'وتجمده عند 0°C.', exp: 'صح: يغلي عند 100 درجة مئوية.' },
+      { id: 'SC10', type: 'mc', q: 'أي الفيتامينات يساعد الجسم على امتصاص الكالسيوم؟', opts: ['فيتامين A', 'فيتامين C', 'فيتامين D', 'فيتامين K'], ans: 3, tr: 'نحصل عليه من ضوء الشمس.', exp: 'فيتامين D ضروري لامتصاص الكالسيوم وصحة العظام.' },
+    ]
+  },
+  {
+    id: 'math',
+    icon: '📐',
+    name: 'الرياضيات',
+    desc: '10 أسئلة في الجبر والهندسة والحساب السريع.',
+    title: '📐 مسابقة الرياضيات التفاعلية',
+    questions: [
+      { id: 'MA1', type: 'tf', q: 'مجموع زوايا المثلث الداخلية يساوي 180 درجة.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'في الهندسة الإقليدية.', exp: 'صح: مجموع زوايا أي مثلث = 180°.' },
+      { id: 'MA2', type: 'tf', q: 'العدد 1 يُعتبر عدداً أولياً.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'العدد الأولي له قاسمان مختلفان فقط.', exp: 'خطأ: العدد 1 ليس أولياً؛ أصغر عدد أولي هو 2.' },
+      { id: 'MA3', type: 'mc', q: 'إذا كان 3x = 27 فإن قيمة x تساوي:', opts: ['6', '7', '8', '9'], ans: 4, tr: 'اقسم الطرفين على 3.', exp: 'x = 27 ÷ 3 = 9.' },
+      { id: 'MA4', type: 'mc', q: 'مساحة مربع طول ضلعه 7 سم تساوي:', opts: ['14 سم²', '28 سم²', '49 سم²', '21 سم²'], ans: 3, tr: 'المساحة = الضلع × نفسه.', exp: '7 × 7 = 49 سم².' },
+      { id: 'MA5', type: 'mc', q: 'قيمة 25% من العدد 200 هي:', opts: ['25', '50', '75', '100'], ans: 2, tr: '25% تعني ربع العدد.', exp: 'ربع الـ 200 يساوي 50.' },
+      { id: 'MA6', type: 'tf', q: 'حاصل ضرب عدد سالب في عدد سالب يساوي عدداً موجباً.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'قاعدة الإشارات في الضرب.', exp: 'صح: (-) × (-) = (+).' },
+      { id: 'MA7', type: 'mc', q: 'ما هو الجذر التربيعي للعدد 144؟', opts: ['10', '11', '12', '14'], ans: 3, tr: 'أي عدد نضربه في نفسه يعطي 144؟', exp: '12 × 12 = 144.' },
+      { id: 'MA8', type: 'mc', q: 'محيط مستطيل طوله 8 سم وعرضه 5 سم هو:', opts: ['13 سم', '26 سم', '40 سم', '20 سم'], ans: 2, tr: 'المحيط = 2 × (الطول + العرض).', exp: '2 × (8 + 5) = 26 سم.' },
+      { id: 'MA9', type: 'tf', q: 'جميع الأعداد الزوجية تقبل القسمة على 2 بدون باقٍ.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'تعريف العدد الزوجي.', exp: 'صح: أي عدد زوجي يقبل القسمة على 2.' },
+      { id: 'MA10', type: 'mc', q: 'المتوسط الحسابي للأعداد (4، 6، 8، 10) هو:', opts: ['6', '7', '8', '9'], ans: 2, tr: 'المجموع ÷ العدد.', exp: '(4+6+8+10) ÷ 4 = 28 ÷ 4 = 7.' },
+    ]
+  },
+  {
+    id: 'arabic',
+    icon: '📖',
+    name: 'اللغة العربية',
+    desc: '10 أسئلة في النحو والصرف والإملاء والبلاغة.',
+    title: '📖 مسابقة اللغة العربية التفاعلية',
+    questions: [
+      { id: 'AR1', type: 'tf', q: 'الفاعل مرفوع دائماً في اللغة العربية.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'مثل: حضرَ الطالبُ.', exp: 'صح: الفاعل من المرفوعات دائماً.' },
+      { id: 'AR2', type: 'tf', q: 'إنَّ وأخواتها ترفع المبتدأ وتنصب الخبر.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'قارنها بكانَ وأخواتها.', exp: 'خطأ: إنّ تنصب المبتدأ وترفع الخبر.' },
+      { id: 'AR3', type: 'mc', q: 'ما إعراب كلمة (المعلمَ) في جملة: رأيتُ المعلمَ؟', opts: ['فاعل مرفوع', 'مفعول به منصوب', 'مبتدأ مرفوع', 'خبر مرفوع'], ans: 2, tr: 'وقع عليه فعل الرؤية.', exp: 'مفعول به منصوب وعلامة نصبه الفتحة.' },
+      { id: 'AR4', type: 'mc', q: 'جمع كلمة (صحراء) الصحيح هو:', opts: ['صحراوات', 'صحريات', 'صحور', 'صحر'], ans: 1, tr: 'تُقلب الهمزة واواً.', exp: 'صحراوات (لأن الهمزة للتأنيث).' },
+      { id: 'AR5', type: 'mc', q: 'نوع الفعل في جملة (اكتبْ درسك):', opts: ['ماضٍ', 'مضارع', 'أمر', 'مبني للمجهول'], ans: 3, tr: 'يدل على الطلب.', exp: 'فعل أمر مبني على السكون.' },
+      { id: 'AR6', type: 'tf', q: 'التشبيه البليغ يُحذف منه أداة التشبيه ووجه الشبه.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'مثل: العلمُ نورٌ.', exp: 'صح: يبقى المشبه والمشبه به فقط.' },
+      { id: 'AR7', type: 'mc', q: 'علامة جزم الفعل المضارع صحيح الآخر هي:', opts: ['الفتحة', 'الضمة', 'السكون', 'الكسرة'], ans: 3, tr: 'مثل: لم يكتبْ.', exp: 'السكون هو علامة جزم المضارع صحيح الآخر.' },
+      { id: 'AR8', type: 'mc', q: 'مضاد كلمة (الإيثار) هو:', opts: ['الكرم', 'الأثرة/الأنانية', 'الشجاعة', 'الوفاء'], ans: 2, tr: 'الإيثار: تفضيل الغير على النفس.', exp: 'الأثرة تعني تفضيل النفس على الغير.' },
+      { id: 'AR9', type: 'tf', q: 'كلمة (مدرسة) تنتهي بتاء مربوطة.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'تُنطق هاءً عند الوقف.', exp: 'صح: تُنطق تاءً عند الوصل وهاءً عند الوقف.' },
+      { id: 'AR10', type: 'mc', q: 'أي الكلمات التالية همزتها همزة وصل؟', opts: ['إسلام', 'أحمد', 'استغفار', 'إلى'], ans: 3, tr: 'مصدر الفعل السداسي.', exp: 'استغفار همزتها همزة وصل (تُكتب بلا همزة).' },
+    ]
+  },
+  {
+    id: 'general',
+    icon: '🌍',
+    name: 'الثقافة العامة والجغرافيا',
+    desc: '10 أسئلة مشوقة للمسابقات المدرسية والأنشطة الصباحية.',
+    title: '🌍 مسابقة الثقافة العامة والتاريخ',
+    questions: [
+      { id: 'GE1', type: 'tf', q: 'أطول نهر في العالم هو نهر النيل.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'يمر في قارة أفريقيا.', exp: 'صح: يُعد نهر النيل أطول أنهار العالم.' },
+      { id: 'GE2', type: 'tf', q: 'أكبر قارات العالم مساحةً هي قارة أفريقيا.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'القارة الكبرى تقع شرقاً.', exp: 'خطأ: آسيا هي أكبر قارة مساحةً وسكاناً.' },
+      { id: 'GE3', type: 'mc', q: 'ما هي أكبر محيطات العالم؟', opts: ['الأطلسي', 'الهندي', 'الهادئ', 'المتجمد الشمالي'], ans: 3, tr: 'يغطي نحو ثلث سطح الأرض.', exp: 'المحيط الهادئ هو أكبر محيطات الأرض.' },
+      { id: 'GE4', type: 'mc', q: 'ما هي عاصمة اليمن؟', opts: ['عدن', 'صنعاء', 'تعز', 'إب'], ans: 2, tr: 'إحدى أقدم المدن المأهولة.', exp: 'صنعاء هي العاصمة.' },
+      { id: 'GE5', type: 'mc', q: 'أعلى قمة جبلية في العالم هي:', opts: ['إيفرست', 'كليمنجارو', 'الألب', 'النبي شعيب'], ans: 1, tr: 'في سلسلة جبال الهيمالايا.', exp: 'قمة إيفرست أعلى قمة في العالم.' },
+      { id: 'GE6', type: 'tf', q: 'أصغر دولة في العالم مساحةً هي الفاتيكان.', opts: ['T (صح)', 'F (خطأ)'], ans: 1, tr: 'تقع داخل مدينة روما.', exp: 'صح: الفاتيكان أصغر دولة مساحةً.' },
+      { id: 'GE7', type: 'mc', q: 'كم عدد القارات في العالم؟', opts: ['5', '6', '7', '8'], ans: 3, tr: 'آسيا، أفريقيا، أوروبا، أمريكا ش/ج، أستراليا، القارة القطبية.', exp: 'عدد قارات العالم 7 قارات.' },
+      { id: 'GE8', type: 'mc', q: 'كم عدد أيام السنة الكبيسة؟', opts: ['364', '365', '366', '367'], ans: 3, tr: 'يأتي فيها شهر فبراير 29 يوماً.', exp: 'السنة الكبيسة 366 يوماً.' },
+      { id: 'GE9', type: 'tf', q: 'يمر خط الاستواء بقارة أمريكا الشمالية.', opts: ['T (صح)', 'F (خطأ)'], ans: 2, tr: 'يمر بأمريكا الجنوبية وأفريقيا وآسيا.', exp: 'خطأ: لا يمر بأمريكا الشمالية.' },
+      { id: 'GE10', type: 'mc', q: 'المضيق الذي يربط البحر الأحمر بخليج عدن هو:', opts: ['هرمز', 'جبل طارق', 'باب المندب', 'البوسفور'], ans: 3, tr: 'ممر مائي استراتيجي مهم.', exp: 'مضيق باب المندب.' },
+    ]
+  }
+];
+
+// ================== LUCK & TACTICAL CARDS ==================
+const LUCK_CARDS = [
+  { id: 'L1', icon: '🎁', title: 'هدية مجانية (+15 نقطة)', desc: 'يا سلام على الحظ! يضاف لفريقك 15 نقطة فوراً بدون سؤال.', delta: 15, target: 'self' },
+  { id: 'L2', icon: '🔥', title: 'مضاعفة النقاط ×2!', desc: 'بطاقة تكتيكية! السؤال القادم الذي يجيب عليه فريقك صح يُحتسب بضعف النقاط ×2.', delta: 0, target: 'double' },
+  { id: 'L3', icon: '🧊', title: 'تجميد فريق منافس!', desc: 'بطاقة تكتيكية! اختر فريقاً منافساً لتجميده (يخسر دوره القادم).', delta: 0, target: 'freeze' },
+  { id: 'L4', icon: '💣', title: 'قنبلة خصم (-10 نقاط)', desc: 'حظ أوفر! تُخصم 10 نقاط من رصيد فريقك.', delta: -10, target: 'self' },
+  { id: 'L5', icon: '🎯', title: 'سرقة 10 نقاط!', desc: 'اختر فريقاً منافساً واسرق منه 10 نقاط لفريقك.', delta: 10, target: 'steal' },
+  { id: 'L6', icon: '⚡', title: 'سرقة الدور (دور إضافي)!', desc: 'تحصل على +5 نقاط + فرصة ثانية لتدوير العجلة الآن دون انتظار!', delta: 5, target: 'extra' },
+  { id: 'L7', icon: '🛡️', title: 'درع الحماية (+10 نقاط)', desc: 'أمان وتفوق! +10 نقاط تشجيعية لفريقك ويزيل التجميد.', delta: 10, target: 'shield' },
+  { id: 'L8', icon: '🔄', title: 'تبديل الحظ (+10 أو خصم)', desc: 'اختر +10 لفريقك أو خصم 10 نقاط من فريق منافس!', delta: 10, target: 'deduct_other' },
+  { id: 'L9', icon: '🌟', title: 'مكافأة الكابتن (+20 نقطة)', desc: 'مكافأة كبرى +20 نقطة تُضاف لرصيد فريقك!', delta: 20, target: 'self' },
+  { id: 'L10', icon: '🥶', title: 'خصم مفاجئ (-15 نقطة)', desc: 'حظ عاثر بسيط! تُخصم 15 نقطة من فريقك.', delta: -15, target: 'self' },
+];
+
+// ================== STATE ==================
+let state = {
+  title: '🎡 منصة الشريف للمسابقات الصفية التفاعلية',
+  sub: 'صالحة لجميع المواد والمدرسين • حزم جاهزة • استيراد Excel • نجم الفصل MVP • وضع السبورة • تتويج وشهادة',
+  teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
+  questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+  luckCount: 10,
+  deck: [],
+  usedCards: {},
+  usedStudents: {},
+  studentStats: {}, // key: `${teamIdx}::${name}` => { name, teamIdx, pts, correct, wrong }
+  currentTeam: 0,
+  currentStudent: null,
+  pickedCardIdx: null,
+  sound: true,
+  projector: false,
+};
+let timerId = null, timerSec = 30, stuAngle = 0, qAngle = 0, spinning = false, confettiId = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildDeck() {
+  const modeKeys = ['solo_no', 'solo_tr', 'nocap', 'full'];
+  const modePool = shuffle(state.questions.map((_, i) => modeKeys[i % modeKeys.length]));
+  const qCards = state.questions.map((q, i) => ({ kind: 'q', data: q, mode: modePool[i] }));
+  const lc = Math.max(0, Math.min(LUCK_CARDS.length, parseInt(state.luckCount, 10) || 0));
+  const lCards = shuffle(LUCK_CARDS).slice(0, lc).map(l => ({ kind: 'luck', data: l }));
+  state.deck = shuffle([...qCards, ...lCards]);
+  state.usedCards = {};
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('alshareef_universal_classroom_v3');
+    if (!raw) { buildDeck(); return; }
+    const d = JSON.parse(raw);
+    if (d && Array.isArray(d.teams) && d.teams.length >= 2 && Array.isArray(d.questions)) {
+      state = Object.assign(state, d);
+      state.teams.forEach(t => {
+        if (typeof t.streak !== 'number') t.streak = 0;
+        if (typeof t.frozen !== 'boolean') t.frozen = false;
+        if (typeof t.doubleNext !== 'boolean') t.doubleNext = false;
+      });
+      if (!state.studentStats) state.studentStats = {};
+      soundEnabled = state.sound !== false;
+      document.body.classList.toggle('projector-mode', !!state.projector);
+      if (!Array.isArray(state.deck) || state.deck.length === 0) buildDeck();
+    } else {
+      buildDeck();
+    }
+  } catch(e) { buildDeck(); }
+}
+
+function applyHeader() {
+  document.getElementById('appTitle').textContent = state.title;
+  document.getElementById('appSub').textContent = state.sub;
+  const bs = document.getElementById('btnSound');
+  bs.textContent = soundEnabled ? '🔊 الصوت' : '🔇 مكتوم';
+  bs.classList.toggle('active-on', soundEnabled);
+  const bp = document.getElementById('btnProjector');
+  bp.classList.toggle('active-on', !!state.projector);
+  document.body.classList.toggle('projector-mode', !!state.projector);
+}
+
+// ================== MVP HELPERS ==================
+function getMvpList() {
+  return Object.values(state.studentStats || {}).sort((a, b) => b.pts - a.pts || b.correct - a.correct);
+}
+function recordStudentStat(teamIdx, studentName, isOk, ptsDelta) {
+  if (!studentName) return;
+  const key = `${teamIdx}::${studentName}`;
+  if (!state.studentStats[key]) state.studentStats[key] = { name: studentName, teamIdx, pts: 0, correct: 0, wrong: 0 };
+  const s = state.studentStats[key];
+  s.teamIdx = teamIdx;
+  if (isOk) { s.correct += 1; s.pts += Math.max(0, ptsDelta); }
+  else { s.wrong += 1; }
+}
+function renderMvpStrip() {
+  const el = document.getElementById('mvpStrip');
+  const list = getMvpList().filter(s => s.pts > 0 || s.correct > 0);
+  if (!list.length) { el.classList.remove('show'); return; }
+  const top = list[0];
+  const tName = (state.teams[top.teamIdx] && state.teams[top.teamIdx].name) || '';
+  el.innerHTML = `<div><strong>🌟 نجم الفصل (MVP):</strong> <span style="color:#fde68a;font-weight:900;">${top.name}</span> <span class="ctx-badge">${tName}</span> • <strong>${top.pts}</strong> نقطة فردية (✅ ${top.correct})</div>
+    <button class="mini-btn" onclick="openTrophyModal()">عرض الترتيب الكامل 🏆</button>`;
+  el.classList.add('show');
+}
+
+// ================== NAVIGATION ==================
+function goStep(step) {
+  if (spinning) return;
+  SFX.click();
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const idx = { teams: 0, student: 1, question: 2 }[step] ?? 0;
+  ['st1','st2','st3','st4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.toggle('active', i === idx);
+    el.classList.toggle('done', i < idx);
+  });
+  if (step === 'teams') {
+    document.getElementById('viewTeams').classList.add('active');
+    renderTeams();
+    renderMvpStrip();
+  } else if (step === 'student') {
+    document.getElementById('viewStudent').classList.add('active');
+    const t = state.teams[state.currentTeam] || state.teams[0];
+    const b = document.getElementById('stuTeamBadge');
+    b.textContent = `${t.name} (${t.score} ن)${t.doubleNext ? ' • 🔥 ×2' : ''}`;
+    b.style.background = (t.color || '#0ea5e9') + '33';
+    document.getElementById('studentResult').classList.remove('show');
+    document.getElementById('btnToQuestion').style.display = 'none';
+    drawStudentWheel();
+  } else if (step === 'question') {
+    document.getElementById('viewQuestion').classList.add('active');
+    const t = state.teams[state.currentTeam] || state.teams[0];
+    document.getElementById('qTeamBadge').textContent = `${t.name} (${t.score} ن)${t.doubleNext ? ' • 🔥 ×2' : ''}`;
+    document.getElementById('qStudentBadge').textContent = state.currentStudent || 'طالب';
+    document.getElementById('questionResult').classList.remove('show');
+    document.getElementById('btnOpenPicked').style.display = 'none';
+    updateRemainCount();
+    drawQuestionWheel();
+    renderManualGrid();
+  }
+}
+
+function updateRemainCount() {
+  const rem = state.deck.length - Object.keys(state.usedCards).length;
+  document.getElementById('qRemainBadge').textContent = `المتبقي: ${rem} / ${state.deck.length}`;
+}
+
+// ================== STEP 1: TEAMS ==================
+function renderTeams() {
+  const grid = document.getElementById('teamsGrid');
+  const mvpList = getMvpList();
+  const topKey = mvpList.length && mvpList[0].pts > 0 ? `${mvpList[0].teamIdx}::${mvpList[0].name}` : '';
+  grid.innerHTML = state.teams.map((t, i) => {
+    const badges = [];
+    if (t.frozen) badges.push(`<span class="t-badge freeze">🧊 مجمّد (دور واحد)</span>`);
+    if (t.doubleNext) badges.push(`<span class="t-badge double">🔥 السؤال القادم ×2</span>`);
+    if ((t.streak || 0) >= 1) badges.push(`<span class="t-badge streak">⚡ سلسلة: ${t.streak}</span>`);
+    return `
+    <div class="team-pick-card ${t.frozen ? 'is-frozen' : ''} ${t.doubleNext ? 'is-double' : ''}" style="border-top:5px solid ${t.color || TEAM_COLORS[i%TEAM_COLORS.length]}">
+      <div class="team-head">
+        <h2 class="team-title" style="color:${t.color || TEAM_COLORS[i%TEAM_COLORS.length]}">${t.name}</h2>
+        <div class="team-score-big">${t.score}</div>
+      </div>
+      ${badges.length ? `<div class="team-badges">${badges.join('')}</div>` : ''}
+      <div class="team-stats">
+        <span>✅ صحيح: ${t.correct || 0}</span>
+        <span>❌ خطأ: ${t.wrong || 0}</span>
+        <span>👥 طلاب: ${t.members.length}</span>
+      </div>
+      <ul class="roster-list">
+        ${t.members.map(m => {
+          const st = state.studentStats[`${i}::${m.name}`];
+          const isMvp = topKey === `${i}::${m.name}`;
+          return `<li>
+            <span>${m.name}</span>
+            <span style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;">
+              ${isMvp ? '<span class="mvp-mini">🌟 MVP</span>' : ''}
+              ${m.captain ? '<span class="cap-tag">⭐ كابتن</span>' : ''}
+              ${st && st.pts > 0 ? `<span class="score-mini" style="color:#5eead4;">${st.pts}ن</span>` : `<span class="score-mini">${m.score || ''}</span>`}
+            </span>
+          </li>`;
+        }).join('')}
+      </ul>
+      <div class="manual-adj">
+        <button class="mini-btn plus" onclick="adjScore(${i}, 5)">+5</button>
+        <button class="mini-btn plus" onclick="adjScore(${i}, 10)">+10</button>
+        <button class="mini-btn minus" onclick="adjScore(${i}, -5)">-5</button>
+        <button class="mini-btn minus" onclick="adjScore(${i}, -10)">-10</button>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="pickTeam(${i})">
+        ${t.frozen ? '🧊 فك التجميد وتجاوز الدور' : `🎯 اختيار ${t.name}`}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function adjScore(idx, d) {
+  state.teams[idx].score += d;
+  d > 0 ? SFX.click() : SFX.wrong();
+  saveState(); renderTeams();
+}
+
+function pickTeam(idx) {
+  const t = state.teams[idx];
+  if (t.frozen) {
+    SFX.freeze();
+    if (confirm(`فريق "${t.name}" مجمّد حالياً لدور واحد! هل تريد فك التجميد عنه الآن ليلعب في المرة القادمة؟`)) {
+      t.frozen = false;
+      saveState();
+      renderTeams();
+    }
+    return;
+  }
+  state.currentTeam = idx;
+  SFX.select();
+  goStep('student');
+}
+
+// ================== WHEELS ==================
+function drawWheel(canvasId, labels, angle) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height, cx = w/2, cy = h/2, r = w/2 - 8;
+  ctx.clearRect(0, 0, w, h);
+  if (!labels.length) {
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('لا توجد عناصر متبقية', cx, cy);
+    return;
+  }
+  const n = labels.length, arc = (Math.PI * 2) / n;
+  for (let i = 0; i < n; i++) {
+    const start = angle + i * arc, end = start + arc;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, end); ctx.closePath();
+    ctx.fillStyle = WHEEL_PALETTE[i % WHEEL_PALETTE.length]; ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = n > 20 ? 1.5 : 3; ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
+    ctx.font = n > 30 ? 'bold 13px sans-serif' : (n > 15 ? 'bold 16px sans-serif' : 'bold 18px sans-serif');
+    const txt = String(labels[i]);
+    ctx.fillText(txt.length > 15 ? txt.slice(0, 14) + '…' : txt, r - 12, 5);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI*2);
+  ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4; ctx.stroke();
+}
+
+function getAvailableStudents(teamIdx) {
+  const t = state.teams[teamIdx];
+  if (!t || !t.members.length) return [{ name: 'طالب', captain: false, idx: 0 }];
+  const used = state.usedStudents[teamIdx] || [];
+  let avail = t.members.map((m, idx) => ({ ...m, idx })).filter(m => !used.includes(m.idx));
+  if (!avail.length) { state.usedStudents[teamIdx] = []; avail = t.members.map((m, idx) => ({ ...m, idx })); }
+  return avail;
+}
+
+function drawStudentWheel() {
+  const avail = getAvailableStudents(state.currentTeam);
+  drawWheel('studentWheelCanvas', avail.map(m => (m.captain ? '⭐ ' : '') + m.name.split(' ')[0]), stuAngle);
+}
+
+function spinStudentWheel() {
+  if (spinning) return;
+  const avail = getAvailableStudents(state.currentTeam);
+  spinning = true;
+  document.getElementById('btnSpinStudent').disabled = true;
+  document.getElementById('studentResult').classList.remove('show');
+  document.getElementById('btnToQuestion').style.display = 'none';
+  const n = avail.length, arc = (Math.PI*2)/n;
+  const winIdx = Math.floor(Math.random()*n);
+  const startAngle = stuAngle;
+  const endAngle = -Math.PI/2 - (winIdx + 0.5)*arc + (5 + Math.floor(Math.random()*3))*Math.PI*2 + (startAngle - (startAngle % (Math.PI*2)));
+  const t0 = performance.now(), dur = 3000;
+  let last = -1;
+  (function frame(now) {
+    const p = Math.min(1, (now - t0)/dur), ease = 1 - Math.pow(1 - p, 3);
+    stuAngle = startAngle + (endAngle - startAngle)*ease;
+    drawStudentWheel();
+    const seg = Math.floor(((-Math.PI/2 - stuAngle)%(Math.PI*2) + Math.PI*4)%(Math.PI*2)/arc);
+    if (seg !== last) { last = seg; SFX.tick(); }
+    if (p < 1) requestAnimationFrame(frame);
+    else {
+      spinning = false; document.getElementById('btnSpinStudent').disabled = false;
+      const picked = avail[winIdx];
+      state.currentStudent = picked.name;
+      if (!state.usedStudents[state.currentTeam]) state.usedStudents[state.currentTeam] = [];
+      state.usedStudents[state.currentTeam].push(picked.idx);
+      saveState(); SFX.win();
+      const res = document.getElementById('studentResult');
+      res.innerHTML = `🎉 الطالب المختار: <span style="color:#fde68a">${picked.name}</span> ${picked.captain ? '<span class="cap-tag">⭐ كابتن</span>' : ''}`;
+      res.classList.add('show');
+      document.getElementById('btnToQuestion').style.display = 'inline-flex';
+    }
+  })(performance.now());
+}
+
+function getAvailCards() {
+  const out = [];
+  for (let i = 0; i < state.deck.length; i++) if (!state.usedCards[i]) out.push(i);
+  return out;
+}
+
+function drawQuestionWheel() {
+  drawWheel('questionWheelCanvas', getAvailCards().map(i => i + 1), qAngle);
+}
+
+function spinQuestionWheel() {
+  if (spinning) return;
+  const avail = getAvailCards();
+  if (!avail.length) { openTrophyModal(); return; }
+  spinning = true;
+  document.getElementById('btnSpinQuestion').disabled = true;
+  document.getElementById('questionResult').classList.remove('show');
+  document.getElementById('btnOpenPicked').style.display = 'none';
+  const n = avail.length, arc = (Math.PI*2)/n;
+  const winPos = Math.floor(Math.random()*n);
+  const startAngle = qAngle;
+  const endAngle = -Math.PI/2 - (winPos + 0.5)*arc + (6 + Math.floor(Math.random()*2))*Math.PI*2 + (startAngle - (startAngle % (Math.PI*2)));
+  const t0 = performance.now(), dur = 3200;
+  let last = -1;
+  (function frame(now) {
+    const p = Math.min(1, (now - t0)/dur), ease = 1 - Math.pow(1 - p, 3);
+    qAngle = startAngle + (endAngle - startAngle)*ease;
+    drawQuestionWheel();
+    const seg = Math.floor(((-Math.PI/2 - qAngle)%(Math.PI*2) + Math.PI*4)%(Math.PI*2)/arc);
+    if (seg !== last) { last = seg; SFX.tick(); }
+    if (p < 1) requestAnimationFrame(frame);
+    else {
+      spinning = false; document.getElementById('btnSpinQuestion').disabled = false;
+      state.pickedCardIdx = avail[winPos];
+      SFX.luck();
+      const res = document.getElementById('questionResult');
+      res.innerHTML = `✨ البطاقة المختارة: رقم <span style="color:#fde68a;font-size:1.35rem;">${state.pickedCardIdx + 1}</span>`;
+      res.classList.add('show');
+      document.getElementById('btnOpenPicked').style.display = 'inline-flex';
+    }
+  })(performance.now());
+}
+
+function openPickedCard() { if (state.pickedCardIdx !== null) openCard(state.pickedCardIdx); }
+function toggleManualGrid() {
+  SFX.click();
+  const box = document.getElementById('manualGridBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  renderManualGrid();
+}
+function renderManualGrid() {
+  document.getElementById('manualCardGrid').innerHTML = state.deck.map((item, i) => {
+    const used = !!state.usedCards[i];
+    const lbl = item.kind === 'luck' ? 'حظ' : (item.data.type === 'tf' ? 'T/F' : 'اختر');
+    return `<div class="c-tile ${used ? 'used' : ''}" onclick="${used ? '' : `openCard(${i})`}">
+      <span>${i + 1}</span><span class="peek">${lbl}</span>
+    </div>`;
+  }).join('');
+}
+
+// ================== CARD MODAL ==================
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+function openCard(idx) {
+  stopTimer();
+  const item = state.deck[idx], modal = document.getElementById('modalContent'), team = state.teams[state.currentTeam];
+  document.getElementById('st4').classList.add('active');
+
+  if (item.kind === 'luck') {
+    SFX.luck();
+    const l = item.data;
+    let btns = '';
+    if (l.target === 'steal') {
+      btns = state.teams.map((t, ti) => ti === state.currentTeam ? '' :
+        `<button class="btn-purple" onclick="stealPoints(${ti}, ${l.delta}, ${idx})">🎯 سرقة 10 من ${t.name}</button>`).join('');
+    } else if (l.target === 'freeze') {
+      btns = state.teams.map((t, ti) => ti === state.currentTeam ? '' :
+        `<button class="btn-ice" onclick="freezeTeam(${ti}, ${idx})">🧊 تجميد ${t.name}</button>`).join('');
+    } else if (l.target === 'double') {
+      btns = `<button class="btn-gold" onclick="activateDouble(${idx})">🔥 تفعيل ×2 لـ ${team.name}</button>`;
+    } else if (l.target === 'shield') {
+      btns = `<button class="btn-primary" style="padding:8px 14px;font-size:0.9rem;" onclick="applyShield(${idx}, ${l.delta})">🛡️ تفعيل الدرع (+${l.delta}) لـ ${team.name}</button>`;
+    } else if (l.target === 'deduct_other') {
+      btns = `<button class="btn-primary" style="padding:8px 14px;font-size:0.9rem;" onclick="applyLuck(${idx}, 10, false)">+10 لـ ${team.name}</button>` +
+        state.teams.map((t, ti) => ti === state.currentTeam ? '' :
+          `<button class="btn-danger" onclick="deductOther(${ti}, 10, ${idx})">خصم 10 من ${t.name}</button>`).join('');
+    } else {
+      btns = l.delta < 0
+        ? `<button class="btn-danger" onclick="applyLuck(${idx}, ${l.delta}, false)">تطبيق الخصم (${l.delta}) على ${team.name}</button>`
+        : `<button class="btn-primary" style="padding:8px 14px;font-size:0.9rem;" onclick="applyLuck(${idx}, ${l.delta}, ${l.target==='extra'})">إضافة (+${l.delta}) لـ ${team.name}</button>`;
+    }
+    modal.innerHTML = `<div class="modal-top">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="tag tag-purple">بطاقة ${idx + 1}</span>
+        <span class="pts-chip">${team.name} • ${state.currentStudent || ''}</span>
+      </div>
+      <button class="btn" onclick="closeModal()">⬅️ رجوع</button>
+    </div>
+    <div class="luck-box">
+      <div class="luck-icon">${l.icon}</div>
+      <h2 class="luck-title">${l.title}</h2>
+      <p class="luck-desc">${l.desc}</p>
+      <div class="luck-actions">${btns}</div>
+    </div>`;
+  } else {
+    SFX.select();
+    const q = item.data, m = MODES[item.mode];
+    const mult = team.doubleNext ? 2 : 1;
+    const effectivePts = m.pts * mult;
+    timerSec = q.type === 'tf' ? 20 : 35;
+    const trBtn = (q.tr && m.allowTr)
+      ? `<button class="btn" onclick="document.getElementById('qTr').classList.toggle('show');SFX.click();">📖 إظهار الترجمة/التلميح</button>`
+      : (!m.allowTr ? `<span class="tag" style="background:rgba(239,68,68,0.2);color:#fca5a5;">🚫 ممنوع المساعدة/الترجمة</span>` : '');
+    const isAscii = /^[A-Za-z0-9\s.,?!'"()\-:;]+$/.test((q.q || '').slice(0, 24));
+    modal.innerHTML = `<div class="modal-top">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="pts-chip">بطاقة ${idx + 1}</span>
+        <span class="tag ${q.type==='tf'?'tag-blue':'tag-gold'}">${q.type==='tf'?'صح / خطأ':'اختيار من متعدد'}</span>
+        <span class="pts-chip">${team.name} • ${state.currentStudent || ''}</span>
+        ${mult > 1 ? `<span class="t-badge double">🔥 مضاعفة ×2 مفعّلة!</span>` : ''}
+      </div>
+      <button class="btn" onclick="closeModal()">⬅️ رجوع</button>
+    </div>
+    <div class="mode-banner ${m.cls}"><span>${m.label}</span><span class="pts-chip">+${effectivePts} نقطة${mult>1?' (×2)':''}</span></div>
+    <div class="q-box" dir="${isAscii ? 'ltr' : 'rtl'}">
+      <p class="q-en">${q.q}</p>
+      ${q.tr ? `<div class="q-tr" id="qTr"><strong>الترجمة / التلميح:</strong> ${q.tr}</div>` : ''}
+    </div>
+    <div class="opts-grid" id="optsGrid" dir="${isAscii ? 'ltr' : 'rtl'}">
+      ${q.opts.map((opt, oi) => `<button class="opt-btn" onclick="checkAns(${idx}, ${oi+1}, this)">
+        <span class="o-idx">${q.type==='tf' ? (oi===0?'T':'F') : oi+1}</span><span>${opt}</span>
+      </button>`).join('')}
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="timer-row">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <div class="timer-box" id="timerBox">⏱️ <span id="timerVal">${timerSec}</span> ث</div>
+        <button class="btn" onclick="startTimer()">ابدأ الوقت</button>
+        ${trBtn}
+      </div>
+      <button class="btn" onclick="finishCard(${idx}, 0, 'teams')">تم (بدون نقاط)</button>
+    </div>`;
+  }
+  document.getElementById('overlay').classList.add('open');
+}
+
+function checkAns(idx, chosen, btn) {
+  stopTimer();
+  const item = state.deck[idx], q = item.data, m = MODES[item.mode];
+  const t = state.teams[state.currentTeam];
+  const mult = t.doubleNext ? 2 : 1;
+  const effectivePts = m.pts * mult;
+  const btns = document.querySelectorAll('#optsGrid .opt-btn');
+  btns.forEach(b => b.disabled = true);
+  const isOk = chosen === q.ans;
+  btns[q.ans - 1].classList.add('correct');
+  if (!isOk) btn.classList.add('wrong');
+  state.usedCards[idx] = true;
+
+  let bonusMsg = '';
+  t.doubleNext = false;
+  if (isOk) {
+    t.correct = (t.correct || 0) + 1;
+    t.streak = (t.streak || 0) + 1;
+    recordStudentStat(state.currentTeam, state.currentStudent, true, effectivePts);
+    if (t.streak >= 2) {
+      t.doubleNext = true;
+      t.streak = 0;
+      bonusMsg = `<div style="margin-top:6px;color:#fde68a;font-weight:800;">🔥 سلسلة إجابات صحيحة! تفعّلت مضاعفة ×2 للسؤال القادم لـ ${t.name}!</div>`;
+    }
+    SFX.win();
+  } else {
+    t.wrong = (t.wrong || 0) + 1;
+    t.streak = 0;
+    recordStudentStat(state.currentTeam, state.currentStudent, false, 0);
+    SFX.wrong();
+  }
+  saveState();
+  const fb = document.getElementById('feedback');
+  fb.className = `feedback show ${isOk ? 'ok' : 'bad'}`;
+  fb.innerHTML = `<strong>${isOk ? 'إجابة صحيحة! ✅' : 'إجابة خاطئة ❌'}</strong><br>${q.exp || ''}${bonusMsg}
+    <div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap;">
+      ${isOk
+        ? `<button class="btn-primary" style="padding:8px 14px;font-size:0.9rem;" onclick="finishCard(${idx}, ${effectivePts}, 'teams')">+${effectivePts} نقطة لـ ${t.name}</button>`
+        : `<button class="btn-danger" onclick="finishCard(${idx}, -5, 'teams')">خصم 5 نقاط من ${t.name}</button>`}
+      <button class="btn" onclick="closeModal();goStep('teams');">إغلاق والعودة للفرق</button>
+    </div>`;
+}
+function finishCard(idx, d, next) { state.usedCards[idx] = true; state.teams[state.currentTeam].score += d; saveState(); closeModal(); goStep(next); }
+function applyLuck(idx, d, extra) { state.usedCards[idx] = true; state.teams[state.currentTeam].score += d; d>=0?SFX.win():SFX.wrong(); saveState(); closeModal(); goStep(extra?'question':'teams'); }
+function applyShield(idx, d) { state.usedCards[idx] = true; const t = state.teams[state.currentTeam]; t.score += d; t.frozen = false; SFX.win(); saveState(); closeModal(); goStep('teams'); }
+function activateDouble(idx) { state.usedCards[idx] = true; state.teams[state.currentTeam].doubleNext = true; SFX.luck(); saveState(); closeModal(); goStep('teams'); }
+function freezeTeam(targetIdx, cardIdx) { state.usedCards[cardIdx] = true; state.teams[targetIdx].frozen = true; SFX.freeze(); saveState(); closeModal(); goStep('teams'); }
+function stealPoints(fromIdx, pts, cardIdx) { state.usedCards[cardIdx]=true; state.teams[fromIdx].score-=pts; state.teams[state.currentTeam].score+=pts; SFX.win(); saveState(); closeModal(); goStep('teams'); }
+function deductOther(fromIdx, pts, cardIdx) { state.usedCards[cardIdx]=true; state.teams[fromIdx].score-=pts; SFX.wrong(); saveState(); closeModal(); goStep('teams'); }
+function startTimer() {
+  stopTimer(); SFX.click();
+  const box = document.getElementById('timerBox'), val = document.getElementById('timerVal');
+  timerId = setInterval(() => {
+    timerSec--; if (val) val.textContent = timerSec;
+    if (timerSec <= 5 && timerSec > 0) { if (box) box.classList.add('low'); SFX.tick(); }
+    if (timerSec <= 0) { stopTimer(); SFX.alarm(); }
+  }, 1000);
+}
+function closeModal() { stopTimer(); stopConfetti(); document.getElementById('overlay').classList.remove('open'); document.getElementById('st4').classList.remove('active'); }
+
+// ================== TROPHY PODIUM, CONFETTI & PRINTABLE CERTIFICATE ==================
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  c.style.display = 'block';
+  const ctx = c.getContext('2d');
+  const parts = Array.from({ length: 130 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * 200,
+    w: 7 + Math.random() * 7, h: 4 + Math.random() * 5,
+    color: WHEEL_PALETTE[Math.floor(Math.random() * WHEEL_PALETTE.length)],
+    vy: 2.5 + Math.random() * 4.5, vx: (Math.random() - 0.5) * 3, rot: Math.random() * 6
+  }));
+  let ticks = 0;
+  function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    parts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += 0.08;
+      if (p.y > c.height + 20) p.y = -20;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    ticks++;
+    if (ticks < 240) confettiId = requestAnimationFrame(step);
+    else stopConfetti();
+  }
+  stopConfetti();
+  confettiId = requestAnimationFrame(step);
+}
+function stopConfetti() {
+  if (confettiId) { cancelAnimationFrame(confettiId); confettiId = null; }
+  const c = document.getElementById('confettiCanvas');
+  if (c) c.style.display = 'none';
+}
+
+function openTrophyModal() {
+  SFX.fanfare();
+  launchConfetti();
+  const ranked = state.teams.map((t, i) => ({ ...t, idx: i })).sort((a, b) => b.score - a.score || (b.correct||0) - (a.correct||0));
+  const mvpList = getMvpList();
+  const topMvp = mvpList.length && mvpList[0].pts > 0 ? mvpList[0] : null;
+  const medals = ['🥇', '🥈', '🥉', '🎖️', '🎖️', '🎖️'];
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `<div class="modal-top">
+    <h2 style="margin:0;font-size:1.2rem;">🏆 منصة التتويج والنتائج النهائية</h2>
+    <button class="btn" onclick="closeModal()">✕ إغلاق</button>
+  </div>
+  <div class="podium-wrap">
+    ${ranked.slice(0, 3).map((t, r) => `
+      <div class="podium-col rank-${r+1}">
+        <div class="podium-medal">${medals[r]}</div>
+        <div style="font-weight:900;font-size:1.08rem;color:${t.color};">${t.name}</div>
+        <div class="podium-pts">${t.score} ن</div>
+        <div style="font-size:0.78rem;color:#cbd5e1;">✅ ${t.correct||0} • ❌ ${t.wrong||0}</div>
+      </div>`).join('')}
+  </div>
+  ${ranked.length > 3 ? ranked.slice(3).map((t, r) => `
+    <div class="rank-row">
+      <span>${medals[r+3]} المركز ${r+4}: <strong style="color:${t.color}">${t.name}</strong></span>
+      <span><strong>${t.score}</strong> نقطة (✅ ${t.correct||0})</span>
+    </div>`).join('') : ''}
+  <div class="field-box" style="margin-top:10px;">
+    <strong style="color:#fde68a;">🌟 لوحة نجم الفصل (أفضل الطلاب نقاطاً):</strong>
+    ${mvpList.length ? mvpList.slice(0, 6).map((s, i) => `
+      <div class="rank-row" style="margin-top:5px;">
+        <span>${i===0?'👑 ':''}${s.name} <span class="score-mini">(${(state.teams[s.teamIdx]&&state.teams[s.teamIdx].name)||''})</span></span>
+        <span style="color:#5eead4;font-weight:800;">${s.pts} ن • ✅ ${s.correct}</span>
+      </div>`).join('') : '<div style="font-size:0.82rem;color:#94a3b8;margin-top:6px;">تبدأ الإحصاءات تلقائياً عند إجابة الطلاب على الأسئلة.</div>'}
+  </div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+    <button class="btn-gold" onclick="printCertificate()">🖨️ طباعة شهادة تقدير للفريق الفائز</button>
+    <button class="btn" onclick="launchConfetti();SFX.fanfare();">🎉 إعادة الاحتفال</button>
+  </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function printCertificate() {
+  const ranked = state.teams.slice().sort((a, b) => b.score - a.score);
+  const win = ranked[0] || { name: 'الفريق الفائز', score: 0 };
+  const mvpList = getMvpList();
+  const mvp = mvpList.length && mvpList[0].pts > 0 ? mvpList[0] : null;
+  const dateStr = new Date().toLocaleDateString('ar-YE', { year: 'numeric', month: 'long', day: 'numeric' });
+  const membersHtml = (win.members || []).map(m => m.name).join(' • ');
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شهادة تقدير - ${win.name}</title>
+  <style>
+    @page { size: landscape; margin: 12mm; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #fff; color: #0f172a; display:flex; justify-content:center; align-items:center; min-height:94vh; }
+    .cert { width: 96%; max-width: 960px; border: 10px double #0d9488; border-radius: 18px; padding: 34px 44px; text-align: center; background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%); box-shadow: 0 0 0 4px #f59e0b inset; }
+    h1 { color: #0f766e; font-size: 2.3rem; margin: 4px 0 10px; }
+    h2 { color: #b45309; font-size: 1.9rem; margin: 10px 0; }
+    .sub { color: #334155; font-size: 1.15rem; line-height: 1.8; margin: 8px 0; }
+    .members { font-size: 0.98rem; color: #1e293b; background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px 14px; margin: 14px auto; max-width: 780px; }
+    .mvp { font-size: 1.05rem; color: #7c2d12; font-weight: 800; margin-top: 8px; }
+    .foot { display: flex; justify-content: space-between; margin-top: 28px; font-weight: 700; font-size: 1rem; color: #0f172a; padding: 0 20px; }
+  </style></head><body>
+  <div class="cert">
+    <div style="font-size:2.6rem;">🏆🌟</div>
+    <div style="font-weight:700;color:#475569;">منصة الشريف التعليمية والثقافية</div>
+    <h1>شهادة تقدير وتفوّق</h1>
+    <div class="sub">تُمنح هذه الشهادة بكل فخر واعتزاز إلى</div>
+    <h2>${win.name}</h2>
+    <div class="sub">لفوزه بالمركز الأول في <strong>${state.title.replace(/^[^\s]+\s/, '')}</strong><br>بمجموع درجات: <strong>${win.score} نقطة</strong></div>
+    ${membersHtml ? `<div class="members"><strong>أبطال الفريق:</strong> ${membersHtml}</div>` : ''}
+    ${mvp ? `<div class="mvp">👑 نجم الفصل (MVP): ${mvp.name} (${mvp.pts} نقطة فردية)</div>` : ''}
+    <div class="foot">
+      <div>التاريخ: ${dateStr}</div>
+      <div>معلم المادة / الأستاذ: العزي الشريف<br><small dir="ltr">736542329</small></div>
+    </div>
+  </div>
+  <script>window.onload = () => setTimeout(() => window.print(), 300);<\/script>
+  </body></html>`;
+  const w = window.open('', '_blank');
+  if (w) { w.document.write(html); w.document.close(); }
+  else alert('يرجى السماح بالنوافذ المنبثقة لطباعة الشهادة.');
+}
+
+function showPwaTip() {
+  SFX.click();
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `<div class="modal-top">
+    <h2 style="margin:0;font-size:1.12rem;">📲 تثبيت المنصة كتطبيق على جوالك (بدون إنترنت)</h2>
+    <button class="btn" onclick="closeModal()">✕ إغلاق</button>
+  </div>
+  <div class="field-box" style="line-height:1.8;font-size:0.9rem;">
+    <strong>• على أندرويد (Chrome):</strong> اضغط قائمة الثلاث نقاط ⋮ أعلى المتصفح ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong>.<br>
+    <strong>• على آيفون (Safari):</strong> اضغط زر المشاركة ⬆️ ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.<br>
+    <strong>• للسبورة الذكية / الكمبيوتر:</strong> اضغط زر <strong>🖥️ السبورة</strong> لتكبير الخطوط والعجلة بحيث يراها جميع طلاب الفصل بوضوح.
+  </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+// ================== MANAGE TEAMS (2–6 Dynamic Teams + Quick Distribute) ==================
+let tempTeams = [];
+function openManageTeams() {
+  SFX.click();
+  tempTeams = JSON.parse(JSON.stringify(state.teams));
+  renderManageTeamsModal();
+  document.getElementById('overlay').classList.add('open');
+}
+function renderManageTeamsModal() {
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `<div class="modal-top">
+    <h2 style="margin:0;font-size:1.1rem;">👥 إعدادات المسابقة وتعديل الفرق (2–6)</h2>
+    <button class="btn" onclick="closeModal()">✕ إغلاق</button>
+  </div>
+  <div class="field-box">
+    <label>عنوان المسابقة / اسم المادة والصف:</label>
+    <input type="text" id="cfgTitle" value="${state.title}">
+    <div class="row-2">
+      <div>
+        <label>عدد الفرق (من 2 إلى 6):</label>
+        <select id="cfgTeamCount" onchange="changeTempTeamCount(this.value)">
+          ${[2,3,4,5,6].map(n => `<option value="${n}" ${tempTeams.length===n?'selected':''}>${n} فرق</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>عدد بطاقات الحظ والتكتيك (0 إلى 10):</label>
+        <input type="number" id="cfgLuck" min="0" max="10" value="${state.luckCount}">
+      </div>
+    </div>
+  </div>
+  <div class="field-box">
+    <label>⚡ توزيع سريع من Excel / قائمة أسماء (الصق الأسماء، اسم في كل سطر):</label>
+    <textarea id="bulkStudents" rows="2" placeholder="أحمد\nمحمد\nخالد\nعمر..."></textarea>
+    <button class="btn" onclick="autoDistributeStudents()">توزيع عشوائي متوازن على الـ ${tempTeams.length} فرق</button>
+  </div>
+  <p style="font-size:0.8rem;color:#cbd5e1;margin:0 0 8px;">ضع كل اسم طالب في سطر منفصل، وأضف علامة <strong>*</strong> قبل اسم الكابتن.</p>
+  <div id="tempTeamsBox">
+    ${tempTeams.map((t, i) => `
+      <div class="field-box" style="border-inline-start:4px solid ${t.color}">
+        <strong style="color:${t.color}">الفريق ${i+1}</strong>
+        <input type="text" id="ttName${i}" value="${t.name}">
+        <textarea id="ttList${i}" rows="3">${t.members.map(m => (m.captain?'* ':'') + m.name).join('\n')}</textarea>
+      </div>`).join('')}
+  </div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+    <button class="btn-primary" style="padding:9px 18px;font-size:0.9rem;" onclick="saveManageTeams()">💾 حفظ التعديلات</button>
+    <button class="btn" onclick="closeModal()">إلغاء</button>
+  </div>`;
+}
+function syncTempInputs() {
+  for (let i = 0; i < tempTeams.length; i++) {
+    const nm = document.getElementById(`ttName${i}`), ls = document.getElementById(`ttList${i}`);
+    if (nm) tempTeams[i].name = nm.value.trim() || tempTeams[i].name;
+    if (ls) {
+      const lines = ls.value.split('\n').map(s => s.trim()).filter(Boolean);
+      tempTeams[i].members = lines.map(line => ({ name: line.replace(/^\*\s*/, '').trim(), score: '', captain: line.startsWith('*') }));
+    }
+  }
+}
+function autoDistributeStudents() {
+  syncTempInputs();
+  const raw = document.getElementById('bulkStudents').value;
+  const names = shuffle(raw.split(/[\n,\t]+/).map(s => s.trim()).filter(Boolean));
+  if (!names.length) { alert('الصق قائمة أسماء الطلاب أولاً.'); return; }
+  tempTeams.forEach(t => t.members = []);
+  names.forEach((n, i) => tempTeams[i % tempTeams.length].members.push({ name: n, score: '', captain: i < tempTeams.length }));
+  SFX.luck();
+  renderManageTeamsModal();
+}
+function changeTempTeamCount(val) {
+  syncTempInputs();
+  const n = parseInt(val, 10);
+  while (tempTeams.length < n) {
+    const idx = tempTeams.length;
+    tempTeams.push({ name: `فريق ${idx+1}`, color: TEAM_COLORS[idx % TEAM_COLORS.length], score: 0, correct: 0, wrong: 0, streak: 0, frozen: false, doubleNext: false, members: [{ name: 'طالب 1', score: '', captain: true }, { name: 'طالب 2', score: '', captain: false }] });
+  }
+  if (tempTeams.length > n) tempTeams = tempTeams.slice(0, n);
+  renderManageTeamsModal();
+}
+function saveManageTeams() {
+  syncTempInputs();
+  state.title = document.getElementById('cfgTitle').value.trim() || state.title;
+  const newLuck = Math.max(0, Math.min(10, parseInt(document.getElementById('cfgLuck').value, 10) || 0));
+  const luckChanged = newLuck !== state.luckCount;
+  state.luckCount = newLuck;
+  state.teams = tempTeams;
+  if (state.currentTeam >= state.teams.length) state.currentTeam = 0;
+  state.usedStudents = {};
+  if (luckChanged) buildDeck();
+  applyHeader(); saveState(); SFX.win(); closeModal(); renderTeams(); renderMvpStrip();
+}
+
+// ================== QUESTION BANK: TABS (ADD / PACKS / EXCEL PASTE) ==================
+let activeQTab = 'packs';
+function openManageQ(tab) {
+  if (tab) activeQTab = tab;
+  SFX.click();
+  renderManageQModal();
+  document.getElementById('overlay').classList.add('open');
+}
+function renderManageQModal() {
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `<div class="modal-top">
+    <h2 style="margin:0;font-size:1.1rem;">📝 بنك الأسئلة (${state.questions.length} سؤالاً)</h2>
+    <button class="btn" onclick="closeModal()">✕ إغلاق</button>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn ${activeQTab==='packs'?'active':''}" onclick="activeQTab='packs';renderManageQModal()">📦 حزم جاهزة</button>
+    <button class="tab-btn ${activeQTab==='add'?'active':''}" onclick="activeQTab='add';renderManageQModal()">➕ إضافة يدوية</button>
+    <button class="tab-btn ${activeQTab==='bulk'?'active':''}" onclick="activeQTab='bulk';renderManageQModal()">📋 استيراد Excel / Sheets</button>
+  </div>
+  <div id="qTabBody"></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
+    <button class="btn" onclick="exportBank()">⬇️ تصدير (JSON)</button>
+    <label class="btn" style="cursor:pointer;">⬆️ استيراد ملف JSON<input type="file" accept=".json" style="display:none;" onchange="importBank(event)"></label>
+    <button class="btn" onclick="restoreDefaultBank()">↺ استعادة P.52</button>
+  </div>
+  <div id="qBankList" style="max-height:220px;overflow-y:auto;"></div>`;
+
+  const body = document.getElementById('qTabBody');
+  if (activeQTab === 'packs') {
+    body.innerHTML = `<div class="pack-grid">
+      ${SUBJECT_PACKS.map(p => `
+        <div class="pack-card">
+          <h4>${p.icon} ${p.name}</h4>
+          <p>${p.desc}</p>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;">
+            <button class="mini-btn plus" onclick="loadPack('${p.id}', false)">اعتماد الحزمة</button>
+            <button class="mini-btn" onclick="loadPack('${p.id}', true)">دمج مع الحالي</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  } else if (activeQTab === 'add') {
+    body.innerHTML = `<div class="field-box">
+      <div class="row-2">
+        <select id="nqType" onchange="toggleNewQOpts()">
+          <option value="tf">صح / خطأ (True / False)</option>
+          <option value="mc">اختيار من متعدد (4 خيارات)</option>
+        </select>
+        <select id="nqAns"></select>
+      </div>
+      <input type="text" id="nqText" placeholder="اكتب نص السؤال هنا...">
+      <div id="nqMcBox" style="display:none;">
+        <div class="row-2">
+          <input type="text" id="nqO1" placeholder="الخيار 1">
+          <input type="text" id="nqO2" placeholder="الخيار 2">
+          <input type="text" id="nqO3" placeholder="الخيار 3">
+          <input type="text" id="nqO4" placeholder="الخيار 4">
+        </div>
+      </div>
+      <div class="row-2">
+        <input type="text" id="nqTr" placeholder="الترجمة أو التلميح (اختياري)">
+        <input type="text" id="nqExp" placeholder="الشرح المختصر بعد الحل (اختياري)">
+      </div>
+      <button class="btn-primary" style="padding:8px 16px;font-size:0.86rem;" onclick="addNewQuestion()">➕ إضافة إلى البنك وتحديث البطاقات</button>
+    </div>`;
+    toggleNewQOpts();
+  } else if (activeQTab === 'bulk') {
+    body.innerHTML = `<div class="field-box">
+      <label>الصق صفوفاً من Excel / Google Sheets (يفصل بين الأعمدة Tab أو <code>|</code>):</label>
+      <div style="font-size:0.76rem;color:#93c5fd;margin-bottom:6px;line-height:1.6;">
+        • <strong>صح/خطأ:</strong> نص السؤال | T (أو F / صح / خطأ) | الشرح (اختياري)<br>
+        • <strong>اختيار:</strong> نص السؤال | خيار1 | خيار2 | خيار3 | خيار4 | رقم الإجابة (1-4) | الشرح (اختياري)
+      </div>
+      <textarea id="bulkQText" rows="4" placeholder="الأرض تدور حول الشمس | T | حقيقة علمية\nعاصمة مصر هي | الرياض | القاهرة | عمّان | بغداد | 2 | القاهرة هي العاصمة"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-primary" style="padding:8px 16px;font-size:0.85rem;" onclick="importBulkQuestions(true)">➕ إضافة للبنك الحالي</button>
+        <button class="btn" onclick="importBulkQuestions(false)">استبدال البنك الحالي</button>
+      </div>
+    </div>`;
+  }
+  renderQBankList();
+}
+
+function loadPack(packId, append) {
+  const pack = SUBJECT_PACKS.find(p => p.id === packId);
+  if (!pack) return;
+  if (!append && !confirm(`استبدال الأسئلة الحالية بحزمة "${pack.name}" (${pack.questions.length} سؤالاً)؟`)) return;
+  const cloned = JSON.parse(JSON.stringify(pack.questions));
+  if (append) {
+    state.questions = [...state.questions, ...cloned];
+  } else {
+    state.questions = cloned;
+    state.title = pack.title;
+  }
+  buildDeck(); saveState(); applyHeader(); SFX.win();
+  renderManageQModal();
+}
+
+function importBulkQuestions(append) {
+  const raw = document.getElementById('bulkQText').value.trim();
+  if (!raw) { alert('الصق الأسئلة أولاً.'); return; }
+  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+  const parsed = [];
+  lines.forEach((line, i) => {
+    const cols = (line.includes('\t') ? line.split('\t') : line.split('|')).map(c => c.trim());
+    if (cols.length >= 6) {
+      const ans = parseInt(cols[5], 10);
+      parsed.push({
+        id: 'B' + Date.now() + '_' + i, type: 'mc', q: cols[0],
+        opts: [cols[1], cols[2], cols[3], cols[4]],
+        ans: (ans >= 1 && ans <= 4) ? ans : 1,
+        tr: '', exp: cols[6] || ''
+      });
+    } else if (cols.length >= 2) {
+      const a = cols[1].toLowerCase();
+      const isFalse = a === 'f' || a === 'false' || a === 'خطأ' || a === 'خطا' || a === '2';
+      parsed.push({
+        id: 'B' + Date.now() + '_' + i, type: 'tf', q: cols[0],
+        opts: ['T (صح)', 'F (خطأ)'],
+        ans: isFalse ? 2 : 1,
+        tr: '', exp: cols[2] || ''
+      });
+    }
+  });
+  if (!parsed.length) { alert('لم يتم التعرف على صيغة الأسئلة. تأكد من الفصل بـ Tab أو |.'); return; }
+  state.questions = append ? [...state.questions, ...parsed] : parsed;
+  buildDeck(); saveState(); SFX.win();
+  document.getElementById('bulkQText').value = '';
+  renderManageQModal();
+  alert(`تم استيراد ${parsed.length} سؤالاً بنجاح!`);
+}
+
+function toggleNewQOpts() {
+  const t = document.getElementById('nqType').value;
+  document.getElementById('nqMcBox').style.display = t === 'mc' ? 'block' : 'none';
+  document.getElementById('nqAns').innerHTML = t === 'tf'
+    ? '<option value="1">الإجابة الصحيحة: صح (T)</option><option value="2">الإجابة الصحيحة: خطأ (F)</option>'
+    : '<option value="1">الإجابة الصحيحة: الخيار 1</option><option value="2">الإجابة الصحيحة: الخيار 2</option><option value="3">الإجابة الصحيحة: الخيار 3</option><option value="4">الإجابة الصحيحة: الخيار 4</option>';
+}
+function renderQBankList() {
+  const el = document.getElementById('qBankList');
+  if (!el) return;
+  el.innerHTML = state.questions.map((q, i) => `
+    <div class="q-list-item">
+      <div style="flex:1;"><strong>${i+1}.</strong> ${q.q} <span class="tag ${q.type==='tf'?'tag-blue':'tag-gold'}" style="font-size:0.66rem;">${q.type==='tf'?'صح/خطأ':'اختيار'}</span></div>
+      <button class="mini-btn minus" onclick="deleteQuestion(${i})">حذف</button>
+    </div>`).join('');
+}
+function addNewQuestion() {
+  const type = document.getElementById('nqType').value;
+  const q = document.getElementById('nqText').value.trim();
+  if (!q) { alert('اكتب نص السؤال أولاً'); return; }
+  const ans = parseInt(document.getElementById('nqAns').value, 10);
+  const opts = type === 'tf' ? ['T (صح)', 'F (خطأ)'] : [
+    document.getElementById('nqO1').value.trim() || 'خيار 1',
+    document.getElementById('nqO2').value.trim() || 'خيار 2',
+    document.getElementById('nqO3').value.trim() || 'خيار 3',
+    document.getElementById('nqO4').value.trim() || 'خيار 4',
+  ];
+  state.questions.push({
+    id: 'Q' + Date.now(), type, q, opts, ans,
+    tr: document.getElementById('nqTr').value.trim(),
+    exp: document.getElementById('nqExp').value.trim(),
+  });
+  buildDeck(); saveState(); SFX.win();
+  document.getElementById('nqText').value = '';
+  document.getElementById('nqTr').value = '';
+  document.getElementById('nqExp').value = '';
+  renderQBankList();
+}
+function deleteQuestion(idx) {
+  if (!confirm('حذف هذا السؤال؟')) return;
+  state.questions.splice(idx, 1);
+  buildDeck(); saveState(); SFX.click(); renderQBankList();
+}
+function exportBank() {
+  const blob = new Blob([JSON.stringify({ title: state.title, questions: state.questions }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'classroom_questions.json'; a.click();
+}
+function importBank(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      const list = Array.isArray(data) ? data : data.questions;
+      if (Array.isArray(list) && list.length) {
+        state.questions = list;
+        if (data.title) state.title = data.title;
+        buildDeck(); saveState(); applyHeader(); SFX.win(); renderQBankList();
+        alert(`تم استيراد ${list.length} سؤالاً بنجاح!`);
+      }
+    } catch(err) { alert('ملف JSON غير صالح'); }
+  };
+  reader.readAsText(file);
+}
+function restoreDefaultBank() {
+  if (!confirm('استعادة أسئلة P.52 الافتراضية؟')) return;
+  state.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+  state.title = '🎡 منصة الشريف للمسابقات الصفية التفاعلية';
+  buildDeck(); saveState(); applyHeader(); SFX.click(); renderManageQModal();
+}
+
+// ================== EVENTS ==================
+document.getElementById('overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') closeModal(); });
+document.getElementById('btnSound').onclick = () => { soundEnabled = !soundEnabled; state.sound = soundEnabled; applyHeader(); saveState(); if (soundEnabled) SFX.click(); };
+document.getElementById('btnProjector').onclick = () => { state.projector = !state.projector; applyHeader(); saveState(); SFX.click(); };
+document.getElementById('btnPeek').onclick = (e) => { document.body.classList.toggle('teacher-peek'); e.target.classList.toggle('active-on'); SFX.click(); };
+document.getElementById('btnTrophy').onclick = openTrophyModal;
+document.getElementById('btnManageTeams').onclick = openManageTeams;
+document.getElementById('btnManageQ').onclick = () => openManageQ();
+document.getElementById('btnResetStuPool').onclick = () => { state.usedStudents[state.currentTeam] = []; saveState(); drawStudentWheel(); SFX.click(); };
+document.getElementById('btnReset').onclick = () => {
+  if (confirm('بدء جولة جديدة وتصفير نقاط الفرق ونجم الفصل والبطاقات؟')) {
+    state.teams.forEach(t => { t.score = 0; t.correct = 0; t.wrong = 0; t.streak = 0; t.frozen = false; t.doubleNext = false; });
+    state.usedStudents = {};
+    state.studentStats = {};
+    buildDeck(); saveState(); SFX.luck(); goStep('teams');
+  }
+};
+
+loadState(); applyHeader(); renderTeams(); renderMvpStrip();
+</script>
+</body>
+</html>
